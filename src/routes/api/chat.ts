@@ -1,4 +1,6 @@
-import { anthropic } from "@ai-sdk/anthropic"
+import { env } from "cloudflare:workers"
+import { createAiGateway } from "ai-gateway-provider"
+import { createUnified } from "ai-gateway-provider/providers/unified"
 import {
   convertToModelMessages,
   createUIMessageStreamResponse,
@@ -17,9 +19,15 @@ export const Route = createFileRoute("/api/chat")({
     handlers: {
       POST: async ({ request }) => {
         const { messages }: { messages: UIMessage[] } = await request.json()
+        const gateway = createAiGateway({
+          binding: env.AI.gateway(env.AI_GATEWAY_ID),
+        })
+        const model = gateway(
+          createUnified({ includeUsage: true })(env.GATEWAY_MODEL)
+        )
 
         const result = streamText({
-          model: anthropic("claude-sonnet-5"),
+          model,
           system: AGENT_SYSTEM_PROMPT,
           messages: await convertToModelMessages(messages),
           tools: agentTools,

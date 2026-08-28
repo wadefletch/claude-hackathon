@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "claude-hackathon",
+  "main": "@tanstack/react-start/server-entry",
+  "compatibility_date": "2026-08-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "ai": { "binding": "AI" },
+  "vars": {
+    "AI_GATEWAY_ID": "beam",
+    "GATEWAY_MODEL": "anthropic/claude-sonnet-4-6",
+  },
+  "observability": {
+    "logs": { "enabled": true },
+  },
+}

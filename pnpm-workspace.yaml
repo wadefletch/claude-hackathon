@@ -5,3 +5,16 @@ allowBuilds:
   lightningcss: true
   unrs-resolver: true
   msw: false
+  workerd: true
+
+minimumReleaseAgeExclude:
+  - '@cloudflare/vite-plugin@1.54.2'
+  - '@cloudflare/workerd-darwin-64@1.20260828.1'
+  - '@cloudflare/workerd-darwin-arm64@1.20260828.1'
+  - '@cloudflare/workerd-linux-64@1.20260828.1'
+  - '@cloudflare/workerd-linux-arm64@1.20260828.1'
+  - '@cloudflare/workerd-windows-64@1.20260828.1'
+  - '@cloudflare/workers-types@5.20260828.1'
+  - miniflare@5.20260828.0-alpha
+  - workerd@1.20260828.1
+  - wrangler@4.127.1

@@ -4,7 +4,7 @@ QualiFind is a web app that simplifies the search for subsidized housing in Chic
 
 Built for Claude Community.
 
-**Live demo:** https://claude-hackathon-theta.vercel.app
+**Live demo:** https://claude-hackathon.tractorbeamai.workers.dev
 
 ## Problem
 
@@ -32,7 +32,7 @@ No database. A user's profile (household, income, priorities) is a JSON object v
 
 ## Tech stack
 
-TanStack Start, React 19, Tailwind v4, shadcn/ui, [Zod](https://zod.dev), [MapLibre](https://maplibre.org/) (via Mapcn), Claude, deployed on Vercel
+TanStack Start, React 19, Tailwind v4, shadcn/ui, [Zod](https://zod.dev), [MapLibre](https://maplibre.org/) (via Mapcn), and Claude through Cloudflare AI Gateway, deployed on Cloudflare Workers behind Access.
 
 
 
